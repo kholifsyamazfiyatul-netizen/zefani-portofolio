@@ -1,89 +1,111 @@
 <!DOCTYPE html>
+<!--
+  =====================================================================
+  CARA MEMBACA FILE INI (untuk pemula)
+  =====================================================================
+  File ini terdiri dari 3 bagian besar:
+    1. <style>  ... </style>   = CSS    -> mengatur WARNA, UKURAN, dan POSISI
+    2. <body>   ... </body>    = HTML   -> mengatur ISI (tulisan, foto, tombol)
+    3. <script> ... </script>  = JS     -> membuat halaman "bergerak" (menu HP, angka naik)
+
+  Tanda yang kamu lihat seperti ini adalah KOMENTAR.
+  Komentar hanya catatan untuk manusia. Browser tidak membacanya.
+
+  Cari tulisan  GANTI  (Ctrl + F) untuk menemukan bagian yang perlu kamu isi sendiri.
+  =====================================================================
+-->
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <!-- Supaya tampilan pas di HP maupun laptop -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Judul yang tampil di tab browser -->
   <title>Kholifsyam Azfiyatul Zefani | Designer UI UX</title>
+  <!-- Deskripsi singkat untuk Google -->
   <meta name="description" content="Portofolio Kholifsyam Azfiyatul Zefani, Designer UI UX.">
 
-  <!-- Font dari Google Fonts (jika offline, otomatis pakai Arial) -->
+  <!-- Font Poppins dari Google (butuh internet; kalau offline otomatis pakai Arial) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
-    /* ==========================================
-       1. WARNA & PENGATURAN DASAR
-       Ubah warna di sini, semua bagian ikut berubah
-       ========================================== */
+    /* =====================================================
+       CSS BAGIAN 1: WARNA & PENGATURAN DASAR
+       Mau ganti warna? Ubah di sini saja, semua bagian ikut berubah.
+       Cara pakainya nanti: var(--biru) artinya "pakai warna biru di bawah ini"
+       ===================================================== */
     :root {
       --latar: #07142b;        /* biru gelap (latar utama) */
       --latar-2: #0b1f40;      /* biru gelap sedikit lebih terang */
       --kartu: #0f2748;        /* warna kotak/kartu */
       --biru: #1d7bff;         /* warna utama (tombol, judul sorot) */
-      --teks: #ffffff;         /* teks utama */
-      --teks-redup: #a9b8d0;   /* teks penjelasan */
-      --garis: rgba(255, 255, 255, 0.12);
+      --teks: #ffffff;         /* teks utama (putih) */
+      --teks-redup: #a9b8d0;   /* teks penjelasan (abu kebiruan) */
+      --garis: rgba(255, 255, 255, 0.12);  /* garis tipis transparan */
     }
 
-    /* Hapus jarak bawaan browser */
+    /* Tanda * artinya "semua elemen". Jarak bawaan browser dihapus
+       supaya kita bisa mengatur jarak sendiri. */
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     /* Klik menu langsung meluncur halus ke bagian tujuan */
     html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 
+    /* body = seluruh isi halaman */
     body {
-      font-family: 'Poppins', Arial, sans-serif;
-      background: var(--latar);
-      color: var(--teks);
-      line-height: 1.7;
+      font-family: 'Poppins', Arial, sans-serif;  /* jenis huruf */
+      background: var(--latar);                   /* warna latar */
+      color: var(--teks);                         /* warna tulisan */
+      line-height: 1.7;                           /* jarak antar baris */
     }
 
-    img { max-width: 100%; display: block; }
-    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }      /* gambar tidak boleh lebih lebar dari kotaknya */
+    a { color: inherit; text-decoration: none; }  /* link: ikut warna sekitarnya, tanpa garis bawah */
 
-    /* Pembungkus isi agar tidak terlalu lebar di layar besar */
-    .wadah { width: 90%; max-width: 1080px; margin: 0 auto; }
+    /* ".wadah" = pembungkus isi agar tidak terlalu lebar di layar besar.
+       Tanda titik (.) artinya kelas (class) di HTML */
+    .wadah { width: 90%; max-width: 1080px; margin: 0 auto; }  /* auto = ke tengah */
 
     /* Jarak atas-bawah tiap bagian */
     section { padding: 80px 0; }
 
-    /* Judul bagian */
+    /* Judul bagian (misal "Proyek terbaru") */
     .judul { font-size: 2rem; line-height: 1.25; margin-bottom: 12px; }
-    .judul span, .sorot { color: var(--biru); }
+    .judul span, .sorot { color: var(--biru); }   /* kata yang diberi warna biru */
     .sub { color: var(--teks-redup); max-width: 560px; margin-bottom: 36px; }
 
-    /* Tombol */
+    /* Tombol biru bulat */
     .tombol {
       display: inline-block;
       background: var(--biru);
       color: #fff;
-      padding: 12px 28px;
-      border-radius: 999px;
+      padding: 12px 28px;          /* jarak dalam: atas-bawah 12px, kiri-kanan 28px */
+      border-radius: 999px;        /* angka besar = ujung sangat bulat */
       font-weight: 500;
-      transition: transform 0.2s, background 0.2s;
+      transition: transform 0.2s, background 0.2s;   /* perubahan halus saat disentuh mouse */
     }
-    .tombol:hover { background: #3d8fff; transform: translateY(-2px); }
-    .tombol.garis { background: transparent; border: 1px solid var(--garis); }
+    .tombol:hover { background: #3d8fff; transform: translateY(-2px); }  /* hover = saat mouse di atasnya */
+    .tombol.garis { background: transparent; border: 1px solid var(--garis); }  /* tombol versi berbingkai */
     .tombol.garis:hover { border-color: var(--biru); }
 
-    /* Garis fokus saat memakai keyboard (agar mudah diakses) */
+    /* Garis biru saat link dipilih memakai keyboard (agar mudah diakses) */
     a:focus-visible, button:focus-visible { outline: 3px solid var(--biru); outline-offset: 3px; }
 
-    /* ==========================================
-       2. MENU ATAS (NAVBAR) - bentuk pil
-       ========================================== */
+
+    /* =====================================================
+       CSS BAGIAN 2: MENU ATAS (NAVBAR) berbentuk pil
+       ===================================================== */
     header.atas {
-      position: sticky;           /* menu tetap di atas saat di-scroll */
+      position: sticky;     /* menu tetap menempel di atas saat halaman di-scroll */
       top: 0;
-      z-index: 10;
+      z-index: 10;          /* angka besar = tampil di depan elemen lain */
       padding-top: 16px;
     }
     .menu-bar {
       position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      display: flex;                    /* flex = isi berjajar ke samping */
+      align-items: center;              /* rata tengah secara vertikal */
+      justify-content: space-between;   /* jarak sama rata: logo kiri, tombol kanan */
       padding: 8px 10px 8px 22px;
       background: var(--kartu);
       border: 1px solid var(--garis);
@@ -92,11 +114,11 @@
     .logo { font-weight: 700; font-size: 1.2rem; }
     .logo b { background: var(--biru); padding: 2px 8px; border-radius: 6px; margin-right: 6px; }
 
-    nav ul { display: flex; gap: 28px; list-style: none; align-items: center; }
+    nav ul { display: flex; gap: 28px; list-style: none; align-items: center; }  /* gap = jarak antar menu */
     nav a { font-size: 0.9rem; color: var(--teks-redup); transition: color 0.2s; }
     nav a:hover { color: #fff; }
 
-    /* Tombol garis tiga (hanya muncul di HP) */
+    /* Tombol garis tiga (☰). Disembunyikan di laptop, muncul di HP (lihat CSS bagian 9) */
     .tombol-menu {
       display: none;
       background: none;
@@ -108,13 +130,15 @@
       cursor: pointer;
     }
 
-    /* ==========================================
-       3. HALAMAN PERTAMA (HERO)
-       Susunan: nama di tengah atas, lalu 3 kolom:
-       kiri | foto | kanan
-       ========================================== */
-    .hero { position: relative; text-align: center; padding: 48px 0 0; }
 
+    /* =====================================================
+       CSS BAGIAN 3: HALAMAN PERTAMA (HERO)
+       Susunannya: nama di tengah atas, lalu 3 kolom: kiri | foto | kanan
+       ===================================================== */
+    .hero { position: relative; text-align: center; padding: 48px 0 0; }
+    .hero .wadah { position: relative; }   /* supaya stiker bisa diletakkan di pojok wadah ini */
+
+    /* Label kecil "Portofolio" */
     .lencana {
       display: inline-block;
       padding: 4px 18px;
@@ -124,26 +148,27 @@
       border: 1px solid var(--garis);
       border-radius: 999px;
     }
+    /* clamp(kecil, ideal, besar) = ukuran huruf menyesuaikan lebar layar */
     .hero h1 { font-size: clamp(1.7rem, 6vw, 3rem); line-height: 1.2; margin: 16px 0 6px; }
     .jabatan { font-size: 1.1rem; color: var(--teks-redup); }
 
-    /* Stiker bulat berputar di pojok kanan atas */
+    /* Stiker bulat berputar "HIRE ME" di pojok kanan atas */
     .stiker { position: absolute; top: 48px; right: 0; width: 96px; height: 96px; display: block; }
-    .stiker svg { width: 100%; height: 100%; animation: putar 16s linear infinite; }
+    .stiker svg { width: 100%; height: 100%; animation: putar 16s linear infinite; }  /* putar terus tiap 16 detik */
     .stiker .panah {
-      position: absolute; inset: 0; margin: auto;
+      position: absolute; inset: 0; margin: auto;     /* panah ➜ tepat di tengah stiker */
       width: 34px; height: 34px;
       display: grid; place-items: center;
       background: var(--biru); border-radius: 50%;
     }
-    @keyframes putar { to { transform: rotate(360deg); } }
+    @keyframes putar { to { transform: rotate(360deg); } }   /* aturan animasi: berputar 1 lingkaran penuh */
 
-    /* Tiga kolom */
+    /* Tiga kolom: kiri (1 bagian) | foto (380px) | kanan (1 bagian) */
     .susunan {
       display: grid;
-      grid-template-columns: 1fr 380px 1fr;  /* kiri | foto | kanan */
+      grid-template-columns: 1fr 380px 1fr;
       gap: 24px;
-      align-items: end;
+      align-items: end;     /* semua kolom rata ke bawah */
       margin-top: 10px;
     }
     .kolom { display: flex; flex-direction: column; gap: 40px; padding-bottom: 100px; }
@@ -152,28 +177,28 @@
 
     .judul-kecil { font-size: 0.9rem; color: var(--teks-redup); margin-bottom: 8px; }
 
-    /* Ikon sosial media */
+    /* Ikon sosial media (lingkaran kecil) */
     .sosial { display: flex; gap: 10px; }
     .sosial a {
       width: 42px; height: 42px;
       display: grid; place-items: center;
       font-size: 0.85rem; font-weight: 600;
       border: 1px solid var(--garis);
-      border-radius: 50%;
+      border-radius: 50%;       /* 50% = bulat sempurna */
       transition: background 0.2s;
     }
     .sosial a:hover { background: var(--biru); border-color: var(--biru); }
 
-    /* Alat yang dikuasai (kiri bawah) */
+    /* "Alat yang Saya Kuasai" (kolom kiri bawah) */
     .alat-kecil strong { display: block; color: var(--biru); font-size: 1.1rem; }
     .alat-kecil span { color: var(--teks-redup); font-size: 0.9rem; }
 
-    /* Kutipan (kanan atas) */
+    /* Kutipan (kolom kanan atas) */
     .kutipan { color: var(--teks-redup); max-width: 280px; }
     .kutipan b { display: block; font-size: 2.6rem; line-height: 1; color: var(--biru); }
 
-    /* Tag keahlian */
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+    /* Tag keahlian (Prototype, Dashboard, dll) */
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }  /* wrap = turun baris jika penuh */
     .tag {
       font-size: 0.85rem;
       background: var(--kartu);
@@ -181,62 +206,65 @@
       padding: 6px 16px;
       border-radius: 999px;
     }
-    .tag.warna { background: var(--biru); border-color: var(--biru); }
+    .tag.warna { background: var(--biru); border-color: var(--biru); }   /* tag yang berwarna biru */
 
     /* Foto di tengah + lingkaran di belakangnya */
     .area-foto { position: relative; }
-    .area-foto::before {
+    .area-foto::before {          /* ::before = membuat hiasan tambahan tanpa menulis HTML */
       content: "";
       position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
       width: 420px; height: 420px;
       border: 2px solid var(--biru);
       background: var(--kartu);
       border-radius: 50%;
-      opacity: 0.6;
+      opacity: 0.6;               /* 0.6 = agak transparan */
     }
     .foto {
-      position: relative;
+      position: relative;         /* supaya foto tampil di depan lingkaran */
       width: 100%; height: 470px;
       background: linear-gradient(180deg, var(--kartu), var(--latar-2));
-      border-radius: 190px 190px 0 0;
+      border-radius: 190px 190px 0 0;   /* atas melengkung, bawah lurus */
     }
     .foto img {
       width: 100%; height: 100%; object-fit: cover; border-radius: inherit;
-      position: relative; bottom: 36px;                          /* geser foto ke atas */
-      transform: scale(1.3); transform-origin: center bottom;    /* perbesar foto */
+      position: relative;                         /* geser foto ke atas */
+      transform: scale(1.3); transform-origin: center bottom;   /* perbesar foto 1,3 kali */
+      bottom: 30px;
     }
 
     /* Dua tombol di bagian bawah foto */
     .tombol-aksi {
       position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%);
       display: flex; gap: 6px; padding: 6px;
-      white-space: nowrap;
+      white-space: nowrap;        /* tulisan tidak boleh turun baris */
       background: var(--latar);
       border: 1px solid var(--garis);
       border-radius: 999px;
     }
 
-    /* ==========================================
-       4. PITA DI BAWAH HALAMAN PERTAMA
-       ========================================== */
-    .alat { background: var(--latar-2); padding: 22px 0; }
+
+    /* =====================================================
+       CSS BAGIAN 4: PITA DI BAWAH HALAMAN PERTAMA
+       ===================================================== */
+    .alat { background: var(--kartu); padding: 22px 0; }
     .alat ul {
       list-style: none;
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 12px 40px;
+      gap: 12px 40px;             /* jarak: 12px atas-bawah, 40px kiri-kanan */
       font-weight: 600;
       color: var(--teks-redup);
     }
     .alat b { color: var(--biru); margin-right: 8px; }
 
-    /* ==========================================
-       5. TENTANG SAYA
-       ========================================== */
+
+    /* =====================================================
+       CSS BAGIAN 5: TENTANG SAYA
+       ===================================================== */
     .tentang-isi {
       display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
+      grid-template-columns: 0.9fr 1.1fr;   /* 2 kolom: foto kiri, teks kanan */
       align-items: center;
       gap: 48px;
     }
@@ -244,65 +272,112 @@
       width: 100%;
       border-radius: 24px;
       border: 1px solid var(--garis);
-      background: var(--kartu);
+      background: var(--latar-2);
     }
     .tentang p { color: var(--teks-redup); margin-bottom: 24px; }
 
+    .tentang { background : var(--kartu);}
     /* Tiga kotak angka */
     .angka { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 28px; }
-    .angka div { background: var(--kartu); border-radius: 12px; padding: 14px; text-align: center; }
+    .angka div { background: var(--latar-2); border-radius: 12px; padding: 14px; text-align: center; }
     .angka strong { display: block; font-size: 1.6rem; color: var(--biru); }
     .angka small { color: var(--teks-redup); }
 
-    /* ==========================================
-       6. PROYEK TERBARU
-       ========================================== */
-    .proyek { background: var(--latar-2); }
-    .daftar-proyek { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-    .kartu-proyek { background: var(--kartu); border-radius: 16px; overflow: hidden; transition: transform 0.25s; }
-    .kartu-proyek:hover { transform: translateY(-6px); }
 
-    /* Gambar contoh pakai gradasi. Ganti dengan: <img src="proyek1.png" alt="..."> */
+    /* =====================================================
+       CSS BAGIAN 6: PROYEK TERBARU
+       ===================================================== */
+    .proyek { background: var(--latar); }
+    .daftar-proyek { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }  /* 3 kartu sejajar */
+    .kartu-proyek { background: var(--kartu); border-radius: 16px; overflow: hidden; transition: transform 0.25s; }
+    .kartu-proyek:hover { transform: translateY(-6px); }   /* kartu naik sedikit saat disentuh mouse */
+    .kartu-proyek a { display: block; }                    /* link membungkus seluruh kartu */
+
+    /* Warna gradasi sementara. Kalau ada gambar, gambar akan menutupi warna ini */
     .gambar-proyek { height: 170px; }
     .p1 { background: linear-gradient(135deg, #7c5cff, #ff7ad9); }
     .p2 { background: linear-gradient(135deg, #1d7bff, #5de0e6); }
     .p3 { background: linear-gradient(135deg, #ffb703, #fb5607); }
 
+    /* Gambar di dalam kartu: pas di kotak, tidak gepeng, tampilkan bagian atasnya */
+    .gambar-proyek img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+
     .info-proyek { padding: 18px 20px 22px; }
     .info-proyek h3 { font-size: 1.05rem; }
     .info-proyek p { color: var(--teks-redup); font-size: 0.9rem; }
 
-    /* ==========================================
-       7. LAYANAN
-       ========================================== */
+
+    /* =====================================================
+       CSS BAGIAN 7: LAYANAN
+       ===================================================== */
     .daftar-layanan {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));  /* jumlah kolom menyesuaikan lebar layar */
       gap: 20px;
     }
     .layanan-kotak { border: 1px solid var(--garis); border-radius: 16px; padding: 26px; }
     .layanan-kotak h3 { margin-bottom: 8px; color: var(--biru); font-size: 1.05rem; }
     .layanan-kotak p { color: var(--teks-redup); font-size: 0.92rem; }
 
-    /* ==========================================
-       8. KONTAK & FOOTER
-       ========================================== */
+
+    /* =====================================================
+       CSS BAGIAN 8: KONTAK & FOOTER
+       ===================================================== */
     .kontak { background: var(--latar-2); text-align: center; }
     .kontak .sub { margin-left: auto; margin-right: auto; }
     .kontak .aksi { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
 
     footer { text-align: center; padding: 24px 0; color: var(--teks-redup); font-size: 0.85rem; }
 
-    /* ==========================================
-       9. TAMPILAN HP & TABLET
-       ========================================== */
+
+        /* ===== SERTIFIKAT ===== */
+    .sertifikat { background: var(--latar-2); }
+
+    /* auto-fill: kolom tetap 300px walau kartunya baru satu, jadi tidak melebar */
+    .daftar-sertifikat { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+
+    .kartu-sertifikat {
+      display: block; position: relative;
+      background: var(--kartu); border: 1px solid var(--garis);
+      border-radius: 16px; overflow: hidden;
+      transition: transform 0.25s;
+    }
+    .kartu-sertifikat:hover { transform: translateY(-6px); }
+
+    /* contain = gambar tampil utuh, tidak terpotong */
+    .gambar-sertifikat { aspect-ratio: 4 / 3; padding: 12px; background: var(--latar); }
+    .gambar-sertifikat img { width: 100%; height: auto;}
+
+    /* Label peringkat di pojok kiri atas */
+    .lencana-juara {
+      position: absolute; top: 12px; left: 12px; z-index: 1;
+      font-size: 0.8rem; font-weight: 600;
+      background: var(--biru); padding: 2px 14px; border-radius: 999px;
+    }
+
+    .info-sertifikat { padding: 16px 20px 20px; }
+    .info-sertifikat h3 { font-size: 1.05rem; }
+    .info-sertifikat p { color: var(--teks-redup); font-size: 0.9rem; }
+    .lihat { display: inline-block; margin-top: 8px; font-size: 0.85rem; color: var(--biru); }
+
+
+
+    /* =====================================================
+       CSS BAGIAN 9: TAMPILAN HP & TABLET
+       Aturan di dalam @media hanya berlaku jika lebar layar 960px atau kurang
+       ===================================================== */
     @media (max-width: 960px) {
       section { padding: 56px 0; }
 
-      /* Menu berubah jadi tombol garis tiga */
+      /* Menu berubah jadi tombol ☰ yang membuka kotak menu */
       .tombol-menu { display: block; }
       nav {
-        display: none;
+        display: none;                 /* disembunyikan dulu */
         position: absolute;
         top: 62px; left: 0; right: 0;
         background: var(--kartu);
@@ -310,18 +385,18 @@
         border-radius: 24px;
         padding: 18px 24px;
       }
-      nav.buka { display: block; }
+      nav.buka { display: block; }     /* muncul saat JavaScript menambah kelas "buka" */
       nav ul { flex-direction: column; align-items: flex-start; gap: 14px; }
       .menu-bar > .tombol { display: none; }
 
-      /* Hero jadi 1 kolom: foto, lalu teks */
+      /* Halaman pertama jadi 1 kolom: foto di atas, lalu teks */
       .stiker { display: none; }
       .susunan { grid-template-columns: 1fr; }
       .kolom, .kolom.kanan, .kolom.kiri { text-align: center; align-items: center; padding-bottom: 0; }
       .sosial, .tags { justify-content: center; }
-      .area-foto { order: -1; max-width: 340px; margin: 0 auto; }
+      .area-foto { order: -1; max-width: 340px; margin: 0 auto; }   /* order: -1 = taruh paling atas */
       .area-foto::before { width: 320px; height: 320px; }
-      .foto { height: 400px; }
+      .foto { height: 400px;}
 
       .tentang-isi { grid-template-columns: 1fr; }
       .tentang-isi img { max-width: 320px; margin: 0 auto; }
@@ -336,9 +411,13 @@
   </style>
 </head>
 
+
 <body>
 
-  <!-- ========== MENU ATAS ========== -->
+  <!-- =====================================================
+       HTML BAGIAN 1: MENU ATAS
+       Link seperti href="#proyek" artinya "meluncur ke bagian yang id-nya proyek"
+       ===================================================== -->
   <header class="atas">
     <div class="wadah menu-bar">
       <a href="#beranda" class="logo"><b>K</b>Zefani</a>
@@ -361,15 +440,17 @@
 
   <main>
 
-    <!-- ========== HALAMAN PERTAMA (HERO) ========== -->
+    <!-- =====================================================
+         HTML BAGIAN 2: HALAMAN PERTAMA (HERO)
+         ===================================================== -->
     <section class="hero" id="beranda">
-      <div class="wadah" style="position: relative;">
+      <div class="wadah">
 
         <span class="lencana">Portofolio</span>
         <h1><span class="sorot">Kholifsyam Azfiyatul Zefani</span></h1>
         <p class="jabatan">Junior Designer UI UX</p>
 
-        <!-- Stiker berputar (klik menuju Kontak) -->
+        <!-- Stiker berputar (klik menuju Kontak). Bagian SVG ini gambar buatan kode, tidak perlu diubah -->
         <a class="stiker" href="#kontak" aria-label="Hubungi saya">
           <svg viewBox="0 0 100 100">
             <circle cx="50" cy="50" r="48" fill="#0f2748" stroke="#1d7bff" stroke-width="1.5"/>
@@ -383,43 +464,53 @@
 
         <div class="susunan">
 
-          <!-- Kolom kiri -->
+          <!-- ----- KOLOM KIRI ----- -->
           <div class="kolom kiri">
             <div>
               <p class="judul-kecil">Ikuti Saya</p>
               <div class="sosial">
-                <!-- Ganti tanda # dengan alamat akun Anda -->
+                <!--
+                  GANTI: isi alamat akun kamu di href="..."
+                  target="_blank" = link terbuka di tab baru
+                  rel="noopener"   = pengaman untuk tab baru
+                  Facebook dan Pinterest masih "#" (belum diisi), jadi belum memakai target.
+                -->
                 <a href="#" aria-label="Facebook">f</a>
-                <a href="#" aria-label="X">X</a>
+                <a href="https://www.threads.com/" aria-label="X" target="_blank" rel="noopener">X</a>
                 <a href="#" aria-label="Pinterest">P</a>
-                <a href="#" aria-label="Instagram">Ig</a>
+                <a href="https://www.instagram.com/zieaola/" aria-label="Instagram" target="_blank" rel="noopener">Ig</a>
               </div>
             </div>
 
             <div class="alat-kecil">
               <p class="judul-kecil">Alat yang Saya Kuasai</p>
+              <!-- &amp; adalah cara menulis tanda & di HTML -->
               <strong>Figma &amp; Microsoft Office</strong>
               <span>Word, Excel, dan PowerPoint</span>
             </div>
           </div>
 
-          <!-- Foto di tengah (foto2.png harus satu folder dengan index.html) -->
+          <!-- ----- FOTO DI TENGAH -----
+               File foto2.png harus ada di folder yang sama dengan index.html.
+               onerror = kalau foto tidak ditemukan, gambar disembunyikan
+               supaya tidak muncul tulisan terpotong. -->
           <div class="area-foto">
-            <!-- onerror: jika foto2.png tidak ditemukan, gambar disembunyikan agar tidak muncul tulisan terpotong -->
-            <div class="foto"><img src="foto2.png" alt="Foto Kholifsyam Azfiyatul Zefani" onerror="this.style.display='none'"></div>
+            <div class="foto"><img src="foto1.png" alt="Foto Kholifsyam Azfiyatul Zefani" onerror="this.style.display='none'"></div>
             <div class="tombol-aksi">
               <a class="tombol" href="#proyek">Lihat Proyek ➜</a>
               <a class="tombol garis" href="#kontak">Hubungi Saya</a>
             </div>
           </div>
 
-          <!-- Kolom kanan -->
+          <!-- ----- KOLOM KANAN ----- -->
           <div class="kolom kanan">
             <div class="kutipan">
               <b>❞</b>
               Desain yang rapi, mudah dipakai, dan enak dilihat.
             </div>
 
+            <!-- Tag keahlian. Mau tambah? Salin satu baris <span> lalu ganti tulisannya.
+                 Kelas "warna" = tag berwarna biru. -->
             <div class="tags">
               <span class="tag">Prototype</span>
               <span class="tag warna">Dashboard</span>
@@ -433,7 +524,9 @@
       </div>
     </section>
 
-    <!-- ========== PITA ALAT ========== -->
+    <!-- =====================================================
+         HTML BAGIAN 3: PITA DI BAWAH HALAMAN PERTAMA
+         ===================================================== -->
     <div class="alat">
       <div class="wadah">
         <ul>
@@ -446,16 +539,106 @@
       </div>
     </div>
 
-    <!-- ========== TENTANG SAYA ========== -->
+
+
+    <!-- ===== SERTIFIKAT ===== -->
+    <section class="sertifikat" id="sertifikat">
+      <div class="wadah">
+        <h2 class="judul">Sertifikat <span>&amp; prestasi</span></h2>
+        <p class="sub">Penghargaan dan sertifikat yang pernah saya raih.</p>
+
+        <div class="daftar-sertifikat">
+
+          <!-- Satu kartu. Salin blok <a> ini untuk menambah sertifikat.
+              GANTI: sertifikat1.jpg dengan nama file gambarmu (satu folder dengan index.html) -->
+          <a class="kartu-sertifikat" href="juara3uiux.jpg" target="_blank" rel="noopener">
+            <span class="lencana-juara">Juara 3</span>   <!-- GANTI sesuai hasil lombamu; hapus baris ini jika tidak ada peringkat -->
+            <div class="gambar-sertifikat">
+              <img src="juara3uiux.jpg" alt="Sertifikat lomba UI UX" loading="lazy" onerror="this.style.display='none'">
+            </div>
+            <div class="info-sertifikat">
+              <h3>Lomba Design UI UX Tingkat SMA/SMK/MA</h3>
+              <p>Politeknik Negeri Semarang &middot; 2026</p>
+              <span class="lihat">Lihat sertifikat ➜</span>
+
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- =====================================================
+         HTML BAGIAN 4: PROYEK TERBARU
+
+         CARA MENAMBAH GAMBAR DAN LINK KE SEBUAH KARTU:
+         Ganti isi kartu menjadi seperti kartu ke-2 di bawah ini:
+           - <a href="ALAMAT-LINK"> ... </a>  membungkus seluruh isi kartu
+           - <img src="namafile.png"> ada di dalam <div class="gambar-proyek">
+         Setiap tag yang dibuka (<a>) harus ditutup (</a>).
+         ===================================================== -->
+    <section class="proyek" id="proyek">
+      <div class="wadah">
+        <h2 class="judul">Proyek <span>terbaru</span></h2>
+        <p class="sub">Beberapa karya yang pernah saya kerjakan. Ganti judul dan gambarnya dengan karya Anda sendiri.</p>
+
+        <div class="daftar-proyek">
+
+          <!-- KARTU 1 (belum ada link dan gambar, masih warna gradasi) -->
+          <article class="kartu-proyek">
+            <div class="gambar-proyek p1"></div>
+            <div class="info-proyek">
+              <h3>Desain Website</h3>
+              <p>UI Website, Prototype</p>
+            </div>
+          </article>
+
+          <!-- KARTU 2 (sudah ada link dan gambar blogspot.png) -->
+          <article class="kartu-proyek">
+            <a href="https://martabakmanispertigaan.blogspot.com/#beranda" target="_blank" rel="noopener">
+              <div class="gambar-proyek p2">
+                <img src="blogspot.png" alt="Tampilan website portofolio Blogspot">
+              </div>
+              <div class="info-proyek">
+                <h3>Project Portofolio Blogspot</h3>
+                <p>UI Aplikasi, Wireframe</p>
+              </div>
+            </a>
+          </article>
+
+          <!-- KARTU 3 (belum ada link dan gambar).
+               Dulu di sini ada tag <a> yang kurang tanda ">" sehingga kode jadi merah.
+               Sekarang tag <a> dihapus dulu. Kalau sudah punya link, pasang seperti kartu 2. -->
+          <article class="kartu-proyek">
+            <div class="gambar-proyek p3"></div>
+            <div class="info-proyek">
+              <h3>Desain Dashboard</h3>
+              <p>UI Dashboard, Riset Pengguna</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+
+        <!-- =====================================================
+         HTML BAGIAN 5: TENTANG SAYA
+         ===================================================== -->
     <section class="tentang" id="tentang">
       <div class="wadah tentang-isi">
+        <!-- loading="lazy" = foto baru dimuat saat hampir terlihat, supaya halaman ringan -->
         <img src="foto2.png" alt="Foto Zefani" loading="lazy">
 
         <div>
           <h2 class="judul">Saya siap mengerjakan <span>proyek UI UX</span> Anda</h2>
           <p>Saya Kholifsyam Azfiyatul Zefani, seorang designer UI UX. Saya mulai dari memahami kebutuhan pengguna, lalu membuat sketsa, desain, sampai prototype yang bisa langsung dicoba. Selain desain, saya mahir Microsoft Office sehingga bisa membantu pekerjaan administrasi dan presentasi.</p>
 
-          <!-- Angka: ubah data-target sesuai kenyataan Anda -->
+          <!-- GANTI: angka di data-target="..." sesuai kenyataanmu.
+               Angka 0 di tengah tag hanya titik awal, nanti naik sendiri oleh JavaScript. -->
           <div class="angka">
             <div><strong data-target="10">0</strong><small>Proyek</small></div>
             <div><strong data-target="2">0</strong><small>Tahun belajar</small></div>
@@ -467,42 +650,12 @@
       </div>
     </section>
 
-    <!-- ========== PROYEK TERBARU ========== -->
-    <section class="proyek" id="proyek">
-      <div class="wadah">
-        <h2 class="judul">Proyek <span>terbaru</span></h2>
-        <p class="sub">Beberapa karya yang pernah saya kerjakan. Ganti judul dan gambarnya dengan karya Anda sendiri.</p>
 
-        <div class="daftar-proyek">
-          <!-- Salin blok article ini untuk menambah proyek -->
-          <article class="kartu-proyek">
-            <div class="gambar-proyek p1"></div>
-            <div class="info-proyek">
-              <h3>Desain Website</h3>
-              <p>UI Website, Prototype</p>
-            </div>
-          </article>
 
-          <article class="kartu-proyek">
-            <div class="gambar-proyek p2"></div>
-            <div class="info-proyek">
-              <h3>Desain Aplikasi</h3>
-              <p>UI Aplikasi, Wireframe</p>
-            </div>
-          </article>
-
-          <article class="kartu-proyek">
-            <div class="gambar-proyek p3"></div>
-            <div class="info-proyek">
-              <h3>Desain Dashboard</h3>
-              <p>UI Dashboard, Riset Pengguna</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== LAYANAN ========== -->
+    <!-- =====================================================
+         HTML BAGIAN 6: LAYANAN
+         Mau tambah kotak baru? Salin satu blok <div class="layanan-kotak">
+         ===================================================== -->
     <section id="layanan">
       <div class="wadah">
         <h2 class="judul">Layanan yang <span>saya tawarkan</span></h2>
@@ -529,73 +682,83 @@
       </div>
     </section>
 
-    <!-- ========== KONTAK ========== -->
+    <!-- =====================================================
+         HTML BAGIAN 7: KONTAK
+         ===================================================== -->
     <section class="kontak" id="kontak">
       <div class="wadah">
         <h2 class="judul">Mari bekerja <span>bersama</span></h2>
         <p class="sub">Punya proyek atau pertanyaan? Hubungi saya lewat tombol di bawah.</p>
         <div class="aksi">
-          <!-- Ganti alamat email dan nomor WhatsApp dengan milik Anda -->
-          <a href="mailto:emailanda@gmail.com" class="tombol">Kirim Email</a>
-          <a href="https://wa.me/6281234567890" class="tombol garis" target="_blank" rel="noopener">WhatsApp</a>
+          <!-- GANTI: emailanda@gmail.com dengan emailmu.
+               GANTI: nomor WhatsApp, awali dengan 62 (tanpa 0 di depan, tanpa spasi). -->
+          <a href="mailto:kholifsyamazfiyatul@gmail.com" class="tombol">Kirim Email</a>
+          <a href="https://wa.me/6289666045065" class="tombol garis" target="_blank" rel="noopener">WhatsApp</a>
         </div>
       </div>
     </section>
 
   </main>
 
+  <!-- Bagian paling bawah halaman -->
   <footer>
     <div class="wadah">
       © <span id="tahun"></span> Kholifsyam Azfiyatul Zefani. Semua hak dilindungi.
     </div>
   </footer>
 
+
   <script>
-    /* ==========================================
+    /* =====================================================
        JAVASCRIPT (dibuat singkat dan sederhana)
-       ========================================== */
+       "var" membuat wadah untuk menyimpan sesuatu.
+       "function" adalah kumpulan perintah yang diberi nama.
+       ===================================================== */
 
     // 1. Tombol menu di HP: buka dan tutup menu
-    var tombolMenu = document.getElementById("tombolMenu");
-    var menu = document.getElementById("menu");
+    var tombolMenu = document.getElementById("tombolMenu");   // ambil tombol ☰ berdasarkan id
+    var menu = document.getElementById("menu");               // ambil kotak menu berdasarkan id
 
+    // Saat tombol diklik, tambah kelas "buka" jika belum ada, hapus jika sudah ada
     tombolMenu.addEventListener("click", function () {
-      menu.classList.toggle("buka");   // tambah/hapus kelas "buka"
+      menu.classList.toggle("buka");
     });
 
-    // Tutup menu otomatis setelah salah satu link diklik
+    // Tutup menu otomatis setelah salah satu link di dalamnya diklik
     menu.addEventListener("click", function (e) {
-      if (e.target.tagName === "A") {
-        menu.classList.remove("buka");
+      if (e.target.tagName === "A") {      // jika yang diklik adalah link
+        menu.classList.remove("buka");     // hapus kelas "buka" -> menu menutup
       }
     });
 
-    // 2. Tahun di footer terisi otomatis
+    // 2. Tahun di footer terisi otomatis (jadi tidak perlu diubah tiap tahun)
     document.getElementById("tahun").textContent = new Date().getFullYear();
 
-    // 3. (Sedikit lebih lanjut) Angka naik dari 0 saat bagian "Tentang" terlihat
+    // 3. (Sedikit lebih lanjut) Angka naik dari 0 saat bagian "Tentang" terlihat.
+    // Fungsi ini menaikkan angka satu per satu sampai mencapai tujuan.
     function naikkanAngka(elemen) {
-      var tujuan = Number(elemen.dataset.target);  // ambil angka dari data-target
+      var tujuan = Number(elemen.dataset.target);   // ambil angka dari data-target di HTML
       var sekarang = 0;
-      var waktu = setInterval(function () {
+      var waktu = setInterval(function () {         // setInterval = ulangi tiap 100 milidetik
         sekarang = sekarang + 1;
-        elemen.textContent = sekarang;
+        elemen.textContent = sekarang;              // tampilkan angka di layar
         if (sekarang >= tujuan) {
-          clearInterval(waktu);   // berhenti jika sudah sampai
+          clearInterval(waktu);                     // berhenti jika sudah sampai tujuan
         }
       }, 100);
     }
 
-    // IntersectionObserver = "pengintai" yang tahu kapan elemen masuk layar
+    // IntersectionObserver = "pengintai" yang tahu kapan sebuah elemen masuk ke layar
     var pengintai = new IntersectionObserver(function (daftar) {
       daftar.forEach(function (item) {
-        if (item.isIntersecting) {
+        if (item.isIntersecting) {                  // jika elemen sudah terlihat
           naikkanAngka(item.target);
-          pengintai.unobserve(item.target);   // jalan sekali saja
+          pengintai.unobserve(item.target);         // jalan sekali saja
         }
       });
     });
 
+    // Suruh pengintai memperhatikan ketiga angka
     document.querySelectorAll(".angka strong").forEach(function (angka) {
       pengintai.observe(angka);
     });
